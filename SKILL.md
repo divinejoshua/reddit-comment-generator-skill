@@ -157,4 +157,5 @@ Every comment must include a caveat. Pick one that fits:
 - **Never write more than 6 sentences** in the main comment — Reddit culture punishes walls of text in comment sections
 - **Always include the context read** so the user understands why you wrote the comment the way you did
 - **The URL goes at the very end** as a plain link — never mid-comment and never as anchor text
-- If either URL fails to load, ask the user to paste the post content or product description directly
+- **If the Reddit URL fails to load**, don't retry — immediately prompt the user to paste the post title and body text directly. Reddit actively blocks bots and WebFetch will often return empty or an error page.
+- **If the product URL fails to load**, ask the user to paste the product description directly
