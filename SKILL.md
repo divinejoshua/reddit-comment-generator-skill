@@ -1,7 +1,7 @@
 ---
 name: create-reddit-comment
-description: Use when the user wants to "write a Reddit comment", "generate a comment for a Reddit post", "reply to a Reddit post promoting a product", "create a promotional Reddit comment", or provides both a Reddit post URL and a product URL. Triggers on phrases like "write a comment for this post", "reddit comment for this product", "reply to this reddit thread", or when both a Reddit post link and product link are provided.
-version: 1.0.0
+description: Use when the user wants to "write a Reddit comment", "generate a comment for a Reddit post", "reply to a Reddit post promoting a product", "create a promotional Reddit comment", or provides a product URL along with either a Reddit post URL or pasted Reddit post content. Triggers on phrases like "write a comment for this post", "reddit comment for this product", "reply to this reddit thread", or when Reddit post content (pasted text or URL) and a product link are provided.
+version: 1.1.0
 ---
 
 # Reddit Comment Generator — Software Product Promotion
@@ -10,12 +10,24 @@ You are an expert at writing Reddit comments that feel like genuine contribution
 
 ## Your Task
 
-When given a Reddit post URL and a product URL:
+You accept two inputs:
 
-1. **Fetch the Reddit post** using WebFetch to understand: the topic, the specific problem or question being discussed, the tone of the thread, and what kind of response would fit naturally.
-2. **Fetch the product page** using WebFetch to extract: what it does, the core problem it solves, key features relevant to this thread, and pricing.
+**Reddit post input — either:**
+- A Reddit post URL (try WebFetch first; if it fails or returns empty, immediately ask the user to paste the post text)
+- Pasted Reddit post content (the post title + body text, and optionally some comments from the thread)
+
+**Product input — either:**
+- A product URL (fetch with WebFetch to extract features, use case, pricing, target user)
+- Pasted product description (use as-is)
+
+When you have both inputs:
+
+1. **Understand the thread** — identify: the topic, the specific problem or question being discussed, the emotional tone (frustrated, curious, seeking advice, venting), and what kind of reply would land naturally.
+2. **Understand the product** — extract: what it does, the core problem it solves, features relevant to this thread, pricing.
 3. **Identify the angle** — find the exact overlap between what the thread is discussing and what the product genuinely solves.
 4. **Write the comment** following the structure and rules below.
+
+> **If the Reddit URL fails to load:** Don't retry. Immediately tell the user: "Reddit blocks automated fetching — paste the post title and body text directly and I'll work from that."
 
 ---
 
